@@ -39,6 +39,14 @@ is *what* changed and *when*.
 
 ### Changed
 
+- Bump libsignal to v0.108.5 ([compare](https://github.com/signalapp/libsignal/compare/v0.108.0...v0.108.5)).
+  Purely additive upstream changes — no `internal/libsignal/` wrapper
+  changes required. New functions for profile retrieval/update, avatar
+  management, badge fetching, and purchase configuration via
+  authenticated/unauthenticated chat connections; none are wrapped yet.
+  New opaque type `SignalAvatarCdnUrlValidationConfig` with constructor
+  and destroy. New error accessors `signal_error_get_current_profile_version`
+  and `signal_error_get_profile_validation_error`.
 - Bump libsignal to v0.108.0 ([compare](https://github.com/signalapp/libsignal/compare/v0.97.2...v0.108.0)).
   Upstream regenerated `signal_ffi.h` with a new format in v0.98: every
   `SignalXXX_LEN` macro was removed, anonymous `uint8_t[N]` array params
