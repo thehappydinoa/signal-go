@@ -10,6 +10,13 @@ is *what* changed and *when*.
 
 ## [Unreleased]
 
+### Changed
+
+- Bump libsignal to v0.108.7 ([compare](https://github.com/signalapp/libsignal/compare/v0.108.0...v0.108.7)).
+  No signature changes to functions used by signal-go; all changes are
+  additive (profile/badge/avatar APIs, new device capabilities, new error
+  codes).
+
 ### Added
 
 - `pkg/signal/username` — local-only helpers for Signal's username
