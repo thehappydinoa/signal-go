@@ -39,6 +39,17 @@ is *what* changed and *when*.
 
 ### Changed
 
+- Bump libsignal to v0.109.3 ([compare](https://github.com/signalapp/libsignal/compare/v0.108.0...v0.109.3)).
+  Upstream renumbered all `SignalErrorCode` values (now dense starting at 1),
+  removed `ProfilesV2` from device capabilities, added three new capability
+  variants (`ReplyPrivately`, `ContactDelete`, `AdminRemoveAndDelete`), added
+  an `expected_credential_type` parameter to
+  `signal_backup_auth_credential_request_context_receive_response`, and added
+  many new FFI functions for profile management, avatar upload, badge
+  fetching, identity key checking, and product configuration. No
+  `internal/libsignal/` wrapper changes were required — existing Go callers
+  use named C constants (not numeric values) for error codes, and none of the
+  removed or changed functions are called from signal-go today.
 - Bump libsignal to v0.108.0 ([compare](https://github.com/signalapp/libsignal/compare/v0.97.2...v0.108.0)).
   Upstream regenerated `signal_ffi.h` with a new format in v0.98: every
   `SignalXXX_LEN` macro was removed, anonymous `uint8_t[N]` array params
