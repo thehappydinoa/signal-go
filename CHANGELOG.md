@@ -37,6 +37,12 @@ is *what* changed and *when*.
   (reserve + confirm + print signal.me URL + parse URL + decrypt
   + resolve to ACI).
 
+### Fixed
+
+- Pin CI `staticcheck` to v0.7.0 and `govulncheck` to v1.7.0 — the
+  `@latest` tags jumped to v0.8.0+ / v1.8.0+ which require Go 1.26,
+  breaking both jobs on our Go 1.25.11 runners (failing since Nov 21).
+
 ### Changed
 
 - Bump libsignal to v0.109.3 ([compare](https://github.com/signalapp/libsignal/compare/v0.108.0...v0.109.3)).
