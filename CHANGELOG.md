@@ -39,6 +39,16 @@ is *what* changed and *when*.
 
 ### Changed
 
+- Bump libsignal to v0.110.0 ([compare](https://github.com/signalapp/libsignal/compare/v0.108.0...v0.110.0)).
+  No `internal/libsignal/` wrapper changes required — all breaking changes
+  are in APIs we don't call. Notable upstream changes: error codes renumbered
+  from sparse to dense sequential values (transparent because we use named
+  C constants); `SignalFfiPreKeysResponse` struct grew two fields for
+  unidentified access key fingerprint support; `DeviceCapability` enum
+  dropped `ProfilesV2` and added `ReplyPrivately`, `ContactDelete`,
+  `AdminRemoveAndDelete`; ~30 new FFI functions for profile management,
+  provisioning V2, avatar CDN, badges, and identity key checking (all
+  additive, none called from Go).
 - Bump libsignal to v0.108.0 ([compare](https://github.com/signalapp/libsignal/compare/v0.97.2...v0.108.0)).
   Upstream regenerated `signal_ffi.h` with a new format in v0.98: every
   `SignalXXX_LEN` macro was removed, anonymous `uint8_t[N]` array params
