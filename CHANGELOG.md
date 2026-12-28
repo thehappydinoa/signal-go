@@ -39,6 +39,12 @@ is *what* changed and *when*.
 
 ### Changed
 
+- Bump libsignal to v0.110.0 ([compare](https://github.com/signalapp/libsignal/compare/v0.108.0...v0.110.0)).
+  No signature changes to functions used by our cgo wrappers. Upstream
+  additions include provisioning v2 types, profile FFI result structs,
+  identity key checking, and new optional/pair helper types. The
+  `SignalFfiPreKeysResponse` struct grew two fields but is not referenced
+  by our Go code.
 - Bump libsignal to v0.108.0 ([compare](https://github.com/signalapp/libsignal/compare/v0.97.2...v0.108.0)).
   Upstream regenerated `signal_ffi.h` with a new format in v0.98: every
   `SignalXXX_LEN` macro was removed, anonymous `uint8_t[N]` array params
